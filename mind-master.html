@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAITISH MIND MASTER | GK Challenge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05020a;color:#fff;font-family:Arial,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 15% 10%,#5a003a55,transparent 40%),radial-gradient(ellipse at 90% 80%,#3b006055,transparent 45%)}
+header{text-align:center;padding:28px 15px 10px}header a{color:#ff8acb;text-decoration:none}
+h1{font-size:clamp(28px,6vw,46px);margin:12px 0;color:#fff;text-shadow:0 0 12px #ff1493,0 0 28px #ff1493}
+.sub{color:#ffabd5;letter-spacing:2px;font-size:12px}
+.wrap{max-width:850px;margin:20px auto;padding:15px}
+.panel{border:1px solid #ff1493;border-radius:20px;background:#100817ed;padding:22px;box-shadow:0 0 18px #ff149355;margin-bottom:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #ff4eaa;background:#09040e;color:#fff;margin:7px 0 14px}
+button{cursor:pointer;border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(90deg,#ff1493,#c000ff);color:white;font-weight:bold;box-shadow:0 0 14px #ff149366}
+button:disabled{opacity:.4;cursor:not-allowed}
+.muted{color:#c4a8bb;line-height:1.6}.hidden{display:none!important}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.pill{border:1px solid #ff4eaa88;padding:8px 11px;border-radius:20px;color:#ffc4e2;font-size:12px}
+.progress{height:9px;background:#291326;border-radius:20px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff1493,#ff8ad1);transition:width .2s}
+.timer{font-size:42px;font-weight:900;color:#ff7ac2;text-shadow:0 0 15px #ff1493;text-align:center;margin:8px}
+.question{font-size:21px;line-height:1.5;margin:18px 0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer{background:#210d20;border:1px solid #a52c76;text-align:left;min-height:52px}.answer:hover{background:#4a1240}
+.answer.correct{background:#07532c;border:1px solid #36e68a}.answer.wrong{background:#5b1028;border:1px solid #ff537d}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px 7px;text-align:left;border-bottom:1px solid #ffffff1c;font-size:13px}th{color:#ff9bd0}
+.note{font-size:12px;color:#a88da0;line-height:1.6}
+.status{font-weight:bold;color:#ff9bd0}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.panel{padding:17px}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+ <a href="index.html">← BACK TO JAITISH GAMING</a>
+ <h1>🧠 JAITISH MIND MASTER</h1>
+ <div class="sub">THINK FAST • ANSWER SMART • BECOME NO.1</div>
+</header>
+<main class="wrap">
+ <section class="panel" id="setup">
+  <h2>🎮 Enter the Challenge</h2>
+  <p class="muted">अपना नाम और Gamer ID डालो। हर सवाल का जवाब 10 सेकंड के अंदर देना है।</p>
+  <div class="row">
+   <label>Player Name<input id="playerName" maxlength="24" placeholder="अपना नाम लिखो"></label>
+   <label>Gamer ID<input id="gamerId" maxlength="24" placeholder="अपनी Gamer ID लिखो"></label>
+  </div>
+  <button id="startBtn">START CHALLENGE 🚀</button>
+  <p class="note">Demo mode में Ranking इसी ब्राउज़र पर सेव होगी। Global Ranking चालू करने के लिए नीचे दिए गए Supabase setup की जरूरत है।</p>
+ </section>
+
+ <section class="panel hidden" id="game">
+  <div class="pills"><span class="pill" id="roundLabel">ROUND 1</span><span class="pill" id="stageLabel">QUALIFY FOR TOP 100</span><span class="pill">10 SECOND LIMIT</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="timer" id="timer">10</div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <p class="muted" id="feedback" aria-live="polite"></p>
+ </section>
+
+ <section class="panel hidden" id="result">
+  <h2 id="resultTitle">Result</h2>
+  <p id="resultText" class="muted"></p>
+  <button id="againBtn">PLAY AGAIN</button>
+ </section>
+
+ <section class="panel">
+  <h2>🏆 GLOBAL TOP 100 LEADERBOARD</h2>
+  <p class="muted">Ranking: सबसे पहले Champion stage, फिर stage progress और score के आधार पर।</p>
+  <div class="pills"><span class="pill">👑 CHAMPION</span><span class="pill">🔥 TOP 5</span><span class="pill">⚡ TOP 10</span><span class="pill">🏆 TOP 100</span></div>
+  <div id="leaderboard"><p class="muted">अभी कोई खिलाड़ी नहीं है। पहला Champion बनो!</p></div>
+  <p class="note">यह अभी local demo leaderboard है। अलग-अलग डिवाइस के खिलाड़ियों की असली साझा Ranking के लिए Supabase connect करना होगा।</p>
+ </section>
+</main>
+<script>
+/* Local demo version. Add Supabase project settings + secure server validation for a real shared leaderboard. */
+const questions = [
+ {stage:0,q:"भारत का संविधान कब लागू हुआ?",a:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],c:1},
+ {stage:1,q:"मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?",a:["अग्न्याशय","थायरॉइड","यकृत","पीयूष ग्रंथि"],c:2},
+ {stage:2,q:"प्रकाश वर्ष किसकी इकाई है?",a:["समय","दूरी","प्रकाश की तीव्रता","ऊर्जा"],c:1},
+ {stage:3,q:"किस गणितज्ञ ने शून्य के नियमों को व्यवस्थित रूप से समझाया?",a:["आर्यभट्ट","ब्रह्मगुप्त","भास्कर प्रथम","यूक्लिड"],c:1}
+];
+const stages=[
+ {round:"ROUND 1",label:"QUALIFY FOR TOP 100"},
+ {round:"ROUND 2",label:"BREAK INTO TOP 10"},
+ {round:"ROUND 3",label:"REACH TOP 5"},
+ {round:"FINAL ROUND",label:"BECOME RANK #1"}
+];
+let player="", gamer="", stage=0, seconds=10, tick=null, locked=false, startedAt=0;
+const $=id=>document.getElementById(id);
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+function renderBoard(){
+ let list=[];try{list=JSON.parse(localStorage.getItem("jmm_scores")||"[]")}catch(e){}
+ list.sort((a,b)=>b.stage-a.stage||b.score-a.score||a.time-b.time);
+ const top=list.slice(0,100);
+ if(!top.length){$("leaderboard").innerHTML='<p class="muted">अभी कोई खिलाड़ी नहीं है। पहला Champion बनो!</p>';return}
+ $("leaderboard").innerHTML='<table><thead><tr><th>RANK</th><th>PLAYER</th><th>STAGE</th><th>SCORE</th></tr></thead><tbody>'+
+ top.map((p,i)=>`<tr><td>${i===0?"👑 #1":"#"+(i+1)}</td><td>${escapeHtml(p.name)}<br><small>${escapeHtml(p.gamer)}</small></td><td>${["START","TOP 100","TOP 10","TOP 5","CHAMPION"][p.stage]}</td><td>${p.score}</td></tr>`).join("")+'</tbody></table>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function saveScore(){
+ let list=[];try{list=JSON.parse(localStorage.getItem("jmm_scores")||"[]")}catch(e){}
+ const old=list.findIndex(p=>p.gamer.toLowerCase()===gamer.toLowerCase());
+ const entry={name:player,gamer,stage:stage+1,score:(stage+1)*100,time:Date.now()};
+ if(old>=0){if(entry.stage>list[old].stage||entry.score>list[old].score)list[old]=entry}
+ else list.push(entry);
+ localStorage.setItem("jmm_scores",JSON.stringify(list));renderBoard();
+}
+function startQuestion(){
+ locked=false;seconds=10;startedAt=Date.now();
+ const q=questions[stage];$("roundLabel").textContent=stages[stage].round;$("stageLabel").textContent=stages[stage].label;
+ $("question").textContent=q.q;$("timer").textContent="10";$("bar").style.width="100%";$("feedback").textContent="";
+ $("answers").innerHTML="";
+ q.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.onclick=()=>answerQuestion(i);$("answers").appendChild(b)});
+ clearInterval(tick);tick=setInterval(()=>{seconds--; $("timer").textContent=seconds;$("bar").style.width=(seconds*10)+"%";if(seconds<=0)finish(false,"समय समाप्त! 10 सेकंड के अंदर जवाब नहीं मिला।")},1000);
+}
+function answerQuestion(i){
+ if(locked)return;const q=questions[stage];const buttons=[...$("answers").children];locked=true;clearInterval(tick);
+ buttons.forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});
+ if(i===q.c){const elapsed=(Date.now()-startedAt)/1000; $("feedback").textContent="सही जवाब! शानदार।";setTimeout(()=>finish(true,"सही जवाब!"),650)}
+ else setTimeout(()=>finish(false,"गलत जवाब। सही उत्तर हरे रंग में दिखाया गया है।"),650);
+}
+function finish(correct,message){
+ if(locked===false)locked=true;clearInterval(tick);hide("game");show("result");
+ if(correct){
+  stage++;
+  saveScore();
+  if(stage===4){$("resultTitle").textContent="👑 YOU ARE THE MIND MASTER!";$("resultText").textContent="बधाई "+player+"! तुमने चारों राउंड पूरे कर लिए। Demo leaderboard में Champion stage दर्ज हो गई।"}
+  else{$("resultTitle").textContent="🔥 ROUND CLEARED!";$("resultText").textContent=message+" अब अगला कठिन राउंड शुरू होगा। तुम्हारी प्रगति Ranking में सेव हो गई।"}
+ }else{
+  $("resultTitle").textContent="CHALLENGE OVER";
+  $("resultText").textContent=message+" तुमने "+stage+" राउंड पूरे किए। फिर से कोशिश कर सकते हो।";
+  saveScore();
+ }
+}
+$("startBtn").onclick=()=>{
+ player=$("playerName").value.trim();gamer=$("gamerId").value.trim();
+ if(!player||!gamer){alert("Player Name और Gamer ID दोनों भरो।");return}
+ stage=0;hide("setup");hide("result");show("game");startQuestion();
+};
+$("againBtn").onclick=()=>{stage=0;hide("result");show("setup")};
+renderBoard();
+</script>
+</body>
+</html>
