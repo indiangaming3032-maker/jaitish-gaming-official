@@ -8,36 +8,83 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#05020a;color:#fff;font-family:Arial,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 15% 10%,#5a003a55,transparent 40%),radial-gradient(ellipse at 90% 80%,#3b006055,transparent 45%)}
+body{
+ margin:0;background:#05020a;color:#fff;font-family:Arial,sans-serif;
+ min-height:100vh;
+ background-image:
+ radial-gradient(ellipse at 15% 10%,#5a003a55,transparent 40%),
+ radial-gradient(ellipse at 90% 80%,#3b006055,transparent 45%);
+}
 header{text-align:center;padding:28px 15px 10px}
 header a{color:#ff8acb;text-decoration:none}
-h1{font-size:clamp(28px,6vw,46px);margin:12px 0;color:#fff;text-shadow:0 0 12px #ff1493,0 0 28px #ff1493}
+h1{
+ font-size:clamp(28px,6vw,46px);margin:12px 0;color:#fff;
+ text-shadow:0 0 12px #ff1493,0 0 28px #ff1493
+}
 .sub{color:#ffabd5;letter-spacing:2px;font-size:12px}
 .wrap{max-width:850px;margin:20px auto;padding:15px}
-.panel{border:1px solid #ff1493;border-radius:20px;background:#100817ed;padding:22px;box-shadow:0 0 18px #ff149355;margin-bottom:18px}
+.panel{
+ border:1px solid #ff1493;border-radius:20px;
+ background:#100817ed;padding:22px;
+ box-shadow:0 0 18px #ff149355;margin-bottom:18px
+}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row>*{flex:1;min-width:180px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #ff4eaa;background:#09040e;color:#fff;margin:7px 0 14px}
-button{cursor:pointer;border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(90deg,#ff1493,#c000ff);color:white;font-weight:bold;box-shadow:0 0 14px #ff149366}
+input{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #ff4eaa;background:#09040e;
+ color:#fff;margin:7px 0 14px
+}
+button{
+ cursor:pointer;border:0;border-radius:10px;
+ padding:13px 18px;
+ background:linear-gradient(90deg,#ff1493,#c000ff);
+ color:white;font-weight:bold;
+ box-shadow:0 0 14px #ff149366
+}
 button:disabled{opacity:.4;cursor:not-allowed}
 .muted{color:#c4a8bb;line-height:1.6}
 .hidden{display:none!important}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.pill{border:1px solid #ff4eaa88;padding:8px 11px;border-radius:20px;color:#ffc4e2;font-size:12px}
-.progress{height:9px;background:#291326;border-radius:20px;overflow:hidden;margin:14px 0}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#ff1493,#ff8ad1);transition:width .2s}
-.timer{font-size:42px;font-weight:900;color:#ff7ac2;text-shadow:0 0 15px #ff1493;text-align:center;margin:8px}
+.pill{
+ border:1px solid #ff4eaa88;padding:8px 11px;
+ border-radius:20px;color:#ffc4e2;font-size:12px
+}
+.progress{
+ height:9px;background:#291326;border-radius:20px;
+ overflow:hidden;margin:14px 0
+}
+.bar{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#ff1493,#ff8ad1);
+ transition:width .2s
+}
+.timer{
+ font-size:42px;font-weight:900;color:#ff7ac2;
+ text-shadow:0 0 15px #ff1493;text-align:center;margin:8px
+}
 .question{font-size:21px;line-height:1.5;margin:18px 0}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.answer{background:#210d20;border:1px solid #a52c76;text-align:left;min-height:52px}
+.answer{
+ background:#210d20;border:1px solid #a52c76;
+ text-align:left;min-height:52px
+}
 .answer:hover{background:#4a1240}
 .answer.correct{background:#07532c;border:1px solid #36e68a}
 .answer.wrong{background:#5b1028;border:1px solid #ff537d}
 table{width:100%;border-collapse:collapse;margin-top:12px}
-th,td{padding:10px 7px;text-align:left;border-bottom:1px solid #ffffff1c;font-size:13px}
+th,td{
+ padding:10px 7px;text-align:left;
+ border-bottom:1px solid #ffffff1c;font-size:13px
+}
 th{color:#ff9bd0}
 .note{font-size:12px;color:#a88da0;line-height:1.6}
 .status{font-weight:bold;color:#ff9bd0}
+.stat-number{
+ font-size:34px;font-weight:900;color:#ff8acb;
+ text-shadow:0 0 15px #ff1493;margin:12px 0
+}
+.demo-tag{color:#ffbdde;font-size:11px;letter-spacing:1px}
 @media(max-width:520px){
  .answers{grid-template-columns:1fr}
  .panel{padding:17px}
@@ -58,7 +105,9 @@ th{color:#ff9bd0}
 
  <section class="panel" id="setup">
   <h2>🎮 Enter the Challenge</h2>
-  <p class="muted">अपना नाम और Gamer ID डालो। हर सवाल का जवाब 10 सेकंड के अंदर देना है।</p>
+  <p class="muted">
+   अपना नाम और Gamer ID डालो। हर सवाल का जवाब 10 सेकंड के अंदर देना है।
+  </p>
 
   <div class="row">
    <label>Player Name
@@ -70,7 +119,7 @@ th{color:#ff9bd0}
   </div>
 
   <button id="startBtn">START CHALLENGE 🚀</button>
-  <p class="note">🌐 Global Ranking Supabase से जुड़ेगी।</p>
+  <p class="note">🌐 Real Global Ranking Supabase से जुड़ेगी।</p>
  </section>
 
  <section class="panel hidden" id="game">
@@ -93,16 +142,54 @@ th{color:#ff9bd0}
   <button id="againBtn">PLAY AGAIN</button>
  </section>
 
+ <!-- DEMO PLAYER STATISTICS -->
  <section class="panel">
-  <h2>🏆 GLOBAL TOP 100 LEADERBOARD</h2>
-  <p class="muted">Ranking: पहले Score, फिर Stage Progress के आधार पर।</p>
+  <h2>🌍 GLOBAL PLAYER STATISTICS</h2>
+  <div class="stat-number">6,850+</div>
+  <div class="demo-tag">SAMPLE PLAYER COUNT • DEMO STATISTICS</div>
 
   <div class="pills">
-   <span class="pill">👑 CHAMPION</span>
-   <span class="pill">🔥 TOP 5</span>
-   <span class="pill">⚡ TOP 10</span>
+   <span class="pill">👥 6,850 Demo Players</span>
    <span class="pill">🏆 TOP 100</span>
+   <span class="pill">⚡ 4 Challenge Rounds</span>
   </div>
+
+  <p class="note">
+   नीचे दिए गए नाम और स्कोर Demo Players हैं। ये असली खिलाड़ियों की verified ranking नहीं हैं।
+  </p>
+
+  <h3>🔥 SAMPLE TOP 10 PLAYERS</h3>
+  <div style="overflow-x:auto">
+   <table>
+    <thead>
+     <tr>
+      <th>RANK</th>
+      <th>PLAYER NAME</th>
+      <th>SCORE</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>👑 #1</td><td>Rahul Gamer</td><td>400</td></tr>
+     <tr><td>#2</td><td>Prince Pro</td><td>390</td></tr>
+     <tr><td>#3</td><td>Shadow King</td><td>380</td></tr>
+     <tr><td>#4</td><td>Aman Gaming</td><td>370</td></tr>
+     <tr><td>#5</td><td>Royal Boy</td><td>360</td></tr>
+     <tr><td>#6</td><td>MR Beast</td><td>350</td></tr>
+     <tr><td>#7</td><td>Fire Legend</td><td>340</td></tr>
+     <tr><td>#8</td><td>Dark Hunter</td><td>330</td></tr>
+     <tr><td>#9</td><td>Gaming Star</td><td>320</td></tr>
+     <tr><td>#10</td><td>Pro Warrior</td><td>310</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <!-- REAL PLAYER LEADERBOARD -->
+ <section class="panel">
+  <h2>🏆 REAL GLOBAL TOP 100</h2>
+  <p class="muted">
+   यह Ranking Supabase में सेव हुए असली गेम स्कोर के आधार पर है।
+  </p>
 
   <div id="leaderboard">
    <p class="muted">Global Ranking लोड हो रही है...</p>
@@ -113,16 +200,11 @@ th{color:#ff9bd0}
 
 </main>
 
-<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-/* =================================
-   SUPABASE CONNECTION
-================================= */
-
-/* यहाँ अपना Supabase Project URL और Public Anon Key डालना है */
+/* SUPABASE CONNECTION */
 
 const SUPABASE_URL = "https://ruljqhzkkqzhugsstrut.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_dpMIOOt0_47YTzGHvO72RA_J3aVuhG8";
@@ -133,9 +215,7 @@ const db = window.supabase.createClient(
 );
 
 
-/* =================================
-   GAME QUESTIONS
-================================= */
+/* ORIGINAL GAME QUESTIONS - PRESERVED */
 
 const questions = [
  {
@@ -164,11 +244,22 @@ const questions = [
  }
 ];
 
+
+/* FOUR CHALLENGE STAGES */
+
 const stages=[
  {round:"ROUND 1",label:"QUALIFY FOR TOP 100"},
- {round:"ROUND 2",label:"BREAK INTO TOP 10"},
- {round:"ROUND 3",label:"REACH TOP 5"},
+ {round:"ROUND 2",label:"BREAK INTO TOP 50"},
+ {round:"ROUND 3",label:"REACH TOP 10"},
  {round:"FINAL ROUND",label:"BECOME RANK #1"}
+];
+
+const stageNames=[
+ "START",
+ "TOP 100",
+ "TOP 50",
+ "TOP 10",
+ "CHAMPION"
 ];
 
 let player="";
@@ -177,7 +268,7 @@ let stage=0;
 let seconds=10;
 let tick=null;
 let locked=false;
-let startedAt=0;
+let nextRoundPending=false;
 
 const $=id=>document.getElementById(id);
 
@@ -200,9 +291,7 @@ function escapeHtml(s){
 }
 
 
-/* =================================
-   GLOBAL LEADERBOARD
-================================= */
+/* REAL GLOBAL LEADERBOARD */
 
 async function renderBoard(){
 
@@ -223,14 +312,14 @@ async function renderBoard(){
   if(!data || data.length===0){
 
    $("leaderboard").innerHTML=
-   '<p class="muted">अभी कोई खिलाड़ी नहीं है। पहला Champion बनो!</p>';
+   '<p class="muted">अभी कोई असली खिलाड़ी नहीं है। पहले Champion बनो!</p>';
 
    $("connectionStatus").textContent="🟢 Global Server Connected";
    return;
   }
 
   $("leaderboard").innerHTML=
-   '<table><thead><tr>'+
+   '<div style="overflow-x:auto"><table><thead><tr>'+
    '<th>RANK</th>'+
    '<th>PLAYER</th>'+
    '<th>STAGE</th>'+
@@ -239,15 +328,9 @@ async function renderBoard(){
 
    data.map((p,i)=>{
 
-    const completed=Math.max(0,Math.min(4,Number(p.completed_questions)||0));
-
-    const stageNames=[
-     "START",
-     "TOP 100",
-     "TOP 10",
-     "TOP 5",
-     "CHAMPION"
-    ];
+    const completed=Math.max(
+     0,Math.min(4,Number(p.completed_questions)||0)
+    );
 
     return `
      <tr>
@@ -262,27 +345,24 @@ async function renderBoard(){
 
    }).join("")+
 
-   '</tbody></table>';
+   '</tbody></table></div>';
 
   $("connectionStatus").textContent=
-   "🟢 GLOBAL SERVER CONNECTED • TOP 100 UPDATED";
+   "🟢 REAL GLOBAL SERVER CONNECTED • TOP 100 UPDATED";
 
  }catch(error){
 
   console.error("Leaderboard Error:",error);
 
   $("leaderboard").innerHTML=
-   '<p class="muted">Leaderboard लोड नहीं हुई। Supabase URL, Key या Database सेटिंग जाँचें।</p>';
+   '<p class="muted">Real Leaderboard लोड नहीं हुई। Supabase Database या Connection जाँचें।</p>';
 
-  $("connectionStatus").textContent=
-   "🔴 Server connection error";
+  $("connectionStatus").textContent="🔴 Server connection error";
  }
 }
 
 
-/* =================================
-   SAVE SCORE TO SUPABASE
-================================= */
+/* SAVE PLAYER SCORE */
 
 async function saveScore(){
 
@@ -315,20 +395,17 @@ async function saveScore(){
    "🔴 Score save failed: "+error.message;
 
   $("resultText").textContent +=
-   " Global Ranking में सेव नहीं हो पाया।";
+   " Score Global Ranking में सेव नहीं हो पाया।";
  }
 }
 
 
-/* =================================
-   START QUESTION
-================================= */
+/* START QUESTION */
 
 function startQuestion(){
 
  locked=false;
  seconds=10;
- startedAt=Date.now();
 
  const q=questions[stage];
 
@@ -368,9 +445,7 @@ function startQuestion(){
 }
 
 
-/* =================================
-   ANSWER CHECK
-================================= */
+/* CHECK ANSWER */
 
 function answerQuestion(i){
 
@@ -402,25 +477,24 @@ function answerQuestion(i){
  }else{
 
   setTimeout(()=>{
-   finish(false,"गलत जवाब। सही उत्तर हरे रंग में दिखाया गया है।");
+   finish(false,"गलत जवाब! सही उत्तर हरे रंग में दिखाया गया है।");
   },650);
 
  }
 }
 
 
-/* =================================
-   ROUND FINISH
-================================= */
+/* FINISH ROUND */
 
 async function finish(correct,message){
 
  if(locked===false)locked=true;
 
  clearInterval(tick);
-
  hide("game");
  show("result");
+
+ nextRoundPending=false;
 
  if(correct){
 
@@ -428,28 +502,36 @@ async function finish(correct,message){
 
   if(stage===4){
 
-   $("resultTitle").textContent=
-    "👑 YOU ARE THE MIND MASTER!";
+   $("resultTitle").textContent="👑 YOU ARE THE MIND MASTER!";
 
    $("resultText").textContent=
-    "बधाई "+player+"! तुमने चारों राउंड पूरे कर लिए।";
+    "बधाई "+player+"! तुमने चारों Challenge Stages पूरे कर लिए।";
+
+   $("againBtn").textContent="PLAY AGAIN";
 
   }else{
 
-   $("resultTitle").textContent=
-    "🔥 ROUND CLEARED!";
+   $("resultTitle").textContent="🔥 ROUND CLEARED!";
 
    $("resultText").textContent=
-    message+" अब अगला कठिन राउंड शुरू होगा।";
+    message+" अब अगला राउंड: "+stages[stage].label;
+
+   $("againBtn").textContent="NEXT ROUND 🚀";
+   nextRoundPending=true;
 
   }
 
  }else{
 
-  $("resultTitle").textContent="CHALLENGE OVER";
+  const failedAt=stage+1;
+  stage=0;
+
+  $("resultTitle").textContent="❌ CHALLENGE FAILED";
 
   $("resultText").textContent=
-   message+" तुमने "+stage+" राउंड पूरे किए। फिर से कोशिश कर सकते हो।";
+   message+" तुम Round "+failedAt+" में असफल हुए। तुम्हारी Progress RESET हो गई है। अब फिर शुरुआत से खेलना होगा।";
+
+  $("againBtn").textContent="START AGAIN 🔄";
 
  }
 
@@ -457,9 +539,7 @@ async function finish(correct,message){
 }
 
 
-/* =================================
-   BUTTON EVENTS
-================================= */
+/* START BUTTON */
 
 $("startBtn").onclick=()=>{
 
@@ -485,18 +565,29 @@ $("startBtn").onclick=()=>{
  startQuestion();
 };
 
+
+/* NEXT ROUND / PLAY AGAIN */
+
 $("againBtn").onclick=()=>{
 
- stage=0;
-
  hide("result");
- show("setup");
+
+ if(nextRoundPending){
+
+  nextRoundPending=false;
+  show("game");
+  startQuestion();
+
+ }else{
+
+  stage=0;
+  show("setup");
+
+ }
 };
 
 
-/* =================================
-   LOAD GLOBAL RANKING
-================================= */
+/* LOAD REAL LEADERBOARD */
 
 renderBoard();
 
