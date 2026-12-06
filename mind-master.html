@@ -7,590 +7,394 @@
 <title>JAITISH MIND MASTER | GK Challenge</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;background:#05020a;color:#fff;font-family:Arial,sans-serif;
- min-height:100vh;
- background-image:
- radial-gradient(ellipse at 15% 10%,#5a003a55,transparent 40%),
- radial-gradient(ellipse at 90% 80%,#3b006055,transparent 45%);
+ background:#08020d;color:white;font-family:Arial,sans-serif;
+ min-height:100vh;padding:18px;
+ background-image:radial-gradient(circle at top,#35102d,#08020d 65%);
 }
-header{text-align:center;padding:28px 15px 10px}
-header a{color:#ff8acb;text-decoration:none}
-h1{
- font-size:clamp(28px,6vw,46px);margin:12px 0;color:#fff;
- text-shadow:0 0 12px #ff1493,0 0 28px #ff1493
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 10px}
+h1{color:#ff1493;text-shadow:0 0 15px #ff1493;font-size:30px}
+.subtitle{color:#ddd;margin-top:10px}
+.card{
+ background:#160b1c;border:1px solid #ff1493;
+ border-radius:16px;padding:20px;margin:16px 0;
+ box-shadow:0 0 15px #ff149344;
 }
-.sub{color:#ffabd5;letter-spacing:2px;font-size:12px}
-.wrap{max-width:850px;margin:20px auto;padding:15px}
-.panel{
- border:1px solid #ff1493;border-radius:20px;
- background:#100817ed;padding:22px;
- box-shadow:0 0 18px #ff149355;margin-bottom:18px
-}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.row>*{flex:1;min-width:180px}
+h2{color:#ff69b4;margin-bottom:15px}
 input{
- width:100%;padding:13px;border-radius:10px;
- border:1px solid #ff4eaa;background:#09040e;
- color:#fff;margin:7px 0 14px
+ width:100%;padding:14px;margin:8px 0;
+ background:#09040e;border:1px solid #ff1493;
+ color:white;border-radius:8px;font-size:16px;
 }
 button{
- cursor:pointer;border:0;border-radius:10px;
- padding:13px 18px;
- background:linear-gradient(90deg,#ff1493,#c000ff);
- color:white;font-weight:bold;
- box-shadow:0 0 14px #ff149366
+ background:#ff1493;color:white;border:0;
+ padding:13px 18px;border-radius:9px;
+ font-weight:bold;cursor:pointer;margin:5px;
 }
-button:disabled{opacity:.4;cursor:not-allowed}
-.muted{color:#c4a8bb;line-height:1.6}
+button:hover{background:#c90070}
+button:disabled{opacity:.5}
 .hidden{display:none!important}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.pill{
- border:1px solid #ff4eaa88;padding:8px 11px;
- border-radius:20px;color:#ffc4e2;font-size:12px
-}
-.progress{
- height:9px;background:#291326;border-radius:20px;
- overflow:hidden;margin:14px 0
-}
-.bar{
- height:100%;width:0;
- background:linear-gradient(90deg,#ff1493,#ff8ad1);
- transition:width .2s
-}
-.timer{
- font-size:42px;font-weight:900;color:#ff7ac2;
- text-shadow:0 0 15px #ff1493;text-align:center;margin:8px
-}
+.stats{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap}
+.stat{background:#290d29;padding:15px;border-radius:10px;text-align:center;flex:1}
+.stat strong{display:block;color:#ff69b4;font-size:23px}
 .question{font-size:21px;line-height:1.5;margin:18px 0}
-.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.answer{
- background:#210d20;border:1px solid #a52c76;
- text-align:left;min-height:52px
+.option{
+ display:block;width:100%;text-align:left;
+ background:#25132c;border:1px solid #71345e;
+ margin:10px 0;padding:14px;border-radius:9px;
 }
-.answer:hover{background:#4a1240}
-.answer.correct{background:#07532c;border:1px solid #36e68a}
-.answer.wrong{background:#5b1028;border:1px solid #ff537d}
-table{width:100%;border-collapse:collapse;margin-top:12px}
-th,td{
- padding:10px 7px;text-align:left;
- border-bottom:1px solid #ffffff1c;font-size:13px
+.option:hover{border-color:#ff1493}
+.option.correct{background:#07552b}
+.option.wrong{background:#711b30}
+#timer{font-size:30px;color:#ff69b4;font-weight:bold}
+.player{
+ display:flex;justify-content:space-between;
+ padding:12px;border-bottom:1px solid #542344;
+ gap:10px;font-size:14px;
 }
-th{color:#ff9bd0}
-.note{font-size:12px;color:#a88da0;line-height:1.6}
-.status{font-weight:bold;color:#ff9bd0}
-.stat-number{
- font-size:34px;font-weight:900;color:#ff8acb;
- text-shadow:0 0 15px #ff1493;margin:12px 0
-}
-.demo-tag{color:#ffbdde;font-size:11px;letter-spacing:1px}
-@media(max-width:520px){
- .answers{grid-template-columns:1fr}
- .panel{padding:17px}
- .question{font-size:18px}
-}
+.player:nth-child(1){color:#ffd700}
+.player:nth-child(2){color:#ddd}
+.player:nth-child(3){color:#cd7f32}
+.muted{color:#aaa;font-size:12px;margin-top:10px}
+#message{margin:12px 0;color:#ff9bcf}
 </style>
 </head>
 
 <body>
+<div class="container">
 
 <header>
- <a href="index.html">← BACK TO JAITISH GAMING</a>
- <h1>🧠 JAITISH MIND MASTER</h1>
- <div class="sub">THINK FAST • ANSWER SMART • BECOME NO.1</div>
+<h1>🎮 JAITISH MIND MASTER</h1>
+<p class="subtitle">GK CHALLENGE • THINK FAST • WIN BIG</p>
 </header>
 
-<main class="wrap">
+<section class="card" id="login">
+<h2>🔐 Player Verification</h2>
+<input id="gamerId" placeholder="Enter Gamer ID">
+<button onclick="verifyPlayer()">VERIFY & START</button>
+<p id="message"></p>
+<p class="muted">Verified players only. Connect your Supabase project to enable real ID verification.</p>
+</section>
 
- <section class="panel" id="setup">
-  <h2>🎮 Enter the Challenge</h2>
-  <p class="muted">
-   अपना नाम और Gamer ID डालो। हर सवाल का जवाब 10 सेकंड के अंदर देना है।
-  </p>
+<section class="card hidden" id="game">
+<div class="stats">
+<div class="stat">PLAYER<strong id="playerName">Player</strong></div>
+<div class="stat">SCORE<strong id="score">0</strong></div>
+<div class="stat">RANK<strong id="rank">100</strong></div>
+</div>
 
-  <div class="row">
-   <label>Player Name
-    <input id="playerName" maxlength="24" placeholder="अपना नाम लिखो">
-   </label>
-   <label>Gamer ID
-    <input id="gamerId" maxlength="24" placeholder="अपनी Gamer ID लिखो">
-   </label>
-  </div>
+<div style="text-align:center;margin-top:20px">
+<div id="timer">10</div>
+<p class="muted">SECONDS LEFT</p>
+</div>
 
-  <button id="startBtn">START CHALLENGE 🚀</button>
-  <p class="note">🌐 Real Global Ranking Supabase से जुड़ेगी।</p>
- </section>
+<p id="level" style="color:#ff69b4;margin-top:20px">LEVEL 1</p>
+<div class="question" id="question">Question loading...</div>
+<div id="options"></div>
+<p id="feedback"></p>
+</section>
 
- <section class="panel hidden" id="game">
-  <div class="pills">
-   <span class="pill" id="roundLabel">ROUND 1</span>
-   <span class="pill" id="stageLabel">QUALIFY FOR TOP 100</span>
-   <span class="pill">10 SECOND LIMIT</span>
-  </div>
+<section class="card hidden" id="result">
+<h2>🏆 GAME RESULT</h2>
+<h1 id="finalScore">0</h1>
+<p id="finalRank"></p>
+<button onclick="startGame()">PLAY AGAIN</button>
+<button onclick="showLeaderboard()">GLOBAL RANKING</button>
+</section>
 
-  <div class="progress"><div class="bar" id="bar"></div></div>
-  <div class="timer" id="timer">10</div>
-  <div class="question" id="question"></div>
-  <div class="answers" id="answers"></div>
-  <p class="muted" id="feedback" aria-live="polite"></p>
- </section>
+<section class="card">
+<h2>🌍 GLOBAL PLAYER RANKING</h2>
+<div class="stats">
+<div class="stat">PLAYERS<strong id="totalPlayers">100</strong></div>
+<div class="stat">YOUR RANK<strong id="myRank">--</strong></div>
+</div>
+<div id="leaderboard" style="margin-top:15px"></div>
+<p class="muted">Simulated leaderboard entries are illustrative, not verified real users. Real player results require a connected database.</p>
+</section>
 
- <section class="panel hidden" id="result">
-  <h2 id="resultTitle">Result</h2>
-  <p id="resultText" class="muted"></p>
-  <button id="againBtn">PLAY AGAIN</button>
- </section>
-
- <!-- DEMO PLAYER STATISTICS -->
- <section class="panel">
-  <h2>🌍 GLOBAL PLAYER STATISTICS</h2>
-  <div class="stat-number">6,850+</div>
-  <div class="demo-tag">SAMPLE PLAYER COUNT • DEMO STATISTICS</div>
-
-  <div class="pills">
-   <span class="pill">👥 6,850 Demo Players</span>
-   <span class="pill">🏆 TOP 100</span>
-   <span class="pill">⚡ 4 Challenge Rounds</span>
-  </div>
-
-  <p class="note">
-   नीचे दिए गए नाम और स्कोर Demo Players हैं। ये असली खिलाड़ियों की verified ranking नहीं हैं।
-  </p>
-
-  <h3>🔥 SAMPLE TOP 10 PLAYERS</h3>
-  <div style="overflow-x:auto">
-   <table>
-    <thead>
-     <tr>
-      <th>RANK</th>
-      <th>PLAYER NAME</th>
-      <th>SCORE</th>
-     </tr>
-    </thead>
-    <tbody>
-     <tr><td>👑 #1</td><td>Rahul Gamer</td><td>400</td></tr>
-     <tr><td>#2</td><td>Prince Pro</td><td>390</td></tr>
-     <tr><td>#3</td><td>Shadow King</td><td>380</td></tr>
-     <tr><td>#4</td><td>Aman Gaming</td><td>370</td></tr>
-     <tr><td>#5</td><td>Royal Boy</td><td>360</td></tr>
-     <tr><td>#6</td><td>MR Beast</td><td>350</td></tr>
-     <tr><td>#7</td><td>Fire Legend</td><td>340</td></tr>
-     <tr><td>#8</td><td>Dark Hunter</td><td>330</td></tr>
-     <tr><td>#9</td><td>Gaming Star</td><td>320</td></tr>
-     <tr><td>#10</td><td>Pro Warrior</td><td>310</td></tr>
-    </tbody>
-   </table>
-  </div>
- </section>
-
- <!-- REAL PLAYER LEADERBOARD -->
- <section class="panel">
-  <h2>🏆 REAL GLOBAL TOP 100</h2>
-  <p class="muted">
-   यह Ranking Supabase में सेव हुए असली गेम स्कोर के आधार पर है।
-  </p>
-
-  <div id="leaderboard">
-   <p class="muted">Global Ranking लोड हो रही है...</p>
-  </div>
-
-  <p class="note" id="connectionStatus">Connecting to Global Server...</p>
- </section>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</div>
 
 <script>
+// =====================================
+// SUPABASE CONFIGURATION
+// =====================================
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
 
-/* SUPABASE CONNECTION */
+// Real verification requires a configured Supabase
+// database table and secure verification policy.
+// This page does not pretend IDs are verified.
 
-const SUPABASE_URL = "https://ruljqhzkkqzhugsstrut.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_dpMIOOt0_47YTzGHvO72RA_J3aVuhG8";
-
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_ANON_KEY
-);
-
-
-/* ORIGINAL GAME QUESTIONS - PRESERVED */
-
-const questions = [
- {
-  stage:0,
-  q:"भारत का संविधान कब लागू हुआ?",
-  a:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],
-  c:1
- },
- {
-  stage:1,
-  q:"मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?",
-  a:["अग्न्याशय","थायरॉइड","यकृत","पीयूष ग्रंथि"],
-  c:2
- },
- {
-  stage:2,
-  q:"प्रकाश वर्ष किसकी इकाई है?",
-  a:["समय","दूरी","प्रकाश की तीव्रता","ऊर्जा"],
-  c:1
- },
- {
-  stage:3,
-  q:"किस गणितज्ञ ने शून्य के नियमों को व्यवस्थित रूप से समझाया?",
-  a:["आर्यभट्ट","ब्रह्मगुप्त","भास्कर प्रथम","यूक्लिड"],
-  c:1
- }
-];
-
-
-/* FOUR CHALLENGE STAGES */
-
-const stages=[
- {round:"ROUND 1",label:"QUALIFY FOR TOP 100"},
- {round:"ROUND 2",label:"BREAK INTO TOP 50"},
- {round:"ROUND 3",label:"REACH TOP 10"},
- {round:"FINAL ROUND",label:"BECOME RANK #1"}
-];
-
-const stageNames=[
- "START",
- "TOP 100",
- "TOP 50",
- "TOP 10",
- "CHAMPION"
-];
-
-let player="";
-let gamer="";
-let stage=0;
+let currentPlayer=null;
+let score=0;
+let questionIndex=0;
+let questions=[];
+let timer=null;
 let seconds=10;
-let tick=null;
-let locked=false;
-let nextRoundPending=false;
+let answered=false;
 
-const $=id=>document.getElementById(id);
+// =====================================
+// 100 GK QUESTIONS
+// =====================================
+const bank=[
+["भारत की राजधानी क्या है?",["मुंबई","नई दिल्ली","पटना","जयपुर"],1],
+["भारत का राष्ट्रीय पशु कौन है?",["शेर","हाथी","बाघ","घोड़ा"],2],
+["भारत का राष्ट्रीय पक्षी कौन है?",["मोर","तोता","कबूतर","हंस"],0],
+["सूर्य किस दिशा से निकलता है?",["पश्चिम","उत्तर","दक्षिण","पूर्व"],3],
+["पृथ्वी का उपग्रह कौन है?",["मंगल","चंद्रमा","सूर्य","शुक्र"],1],
+["भारत का राष्ट्रीय फूल कौन है?",["गुलाब","कमल","सूरजमुखी","चमेली"],1],
+["ताजमहल कहाँ है?",["दिल्ली","आगरा","जयपुर","लखनऊ"],1],
+["भारत का संविधान कब लागू हुआ?",["1947","1948","1950","1952"],2],
+["सबसे बड़ा महासागर कौन है?",["हिंद","अटलांटिक","प्रशांत","आर्कटिक"],2],
+["पानी का रासायनिक सूत्र क्या है?",["CO2","H2O","O2","NaCl"],1],
+["कंप्यूटर का दिमाग किसे कहते हैं?",["CPU","Mouse","Keyboard","Monitor"],0],
+["एक सप्ताह में कितने दिन होते हैं?",["5","6","7","8"],2],
+["भारत का राष्ट्रीय गान किसने लिखा?",["प्रेमचंद","रवींद्रनाथ टैगोर","गांधीजी","नेहरू"],1],
+["लाल किला कहाँ है?",["दिल्ली","आगरा","पटना","भोपाल"],0],
+["सबसे बड़ा ग्रह कौन है?",["पृथ्वी","मंगल","बृहस्पति","शनि"],2],
+["मानव शरीर में कितनी हड्डियाँ होती हैं?",["206","200","210","250"],0],
+["प्रकाश संश्लेषण में कौन सी गैस उपयोग होती है?",["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","हाइड्रोजन"],1],
+["भारत के प्रथम प्रधानमंत्री कौन थे?",["गांधी","नेहरू","पटेल","राजेंद्र प्रसाद"],1],
+["भारत के प्रथम राष्ट्रपति कौन थे?",["राजेंद्र प्रसाद","नेहरू","पटेल","राधाकृष्णन"],0],
+["किस ग्रह को लाल ग्रह कहते हैं?",["शुक्र","मंगल","बुध","शनि"],1],
+["गंगा नदी का उद्गम कहाँ है?",["गंगोत्री","यमुनोत्री","अमरनाथ","मानसरोवर"],0],
+["कौन सा विटामिन सूर्य के प्रकाश से मिलता है?",["A","B","C","D"],3],
+["भारत का सबसे बड़ा राज्य क्षेत्रफल में कौन है?",["बिहार","राजस्थान","उत्तर प्रदेश","महाराष्ट्र"],1],
+["किस धातु को तरल धातु कहते हैं?",["लोहा","तांबा","पारा","सोना"],2],
+["भारत का राष्ट्रीय फल कौन सा है?",["सेब","आम","केला","अंगूर"],1],
+["कौन सा जानवर रेगिस्तान का जहाज कहलाता है?",["घोड़ा","ऊँट","हाथी","गधा"],1],
+["इंद्रधनुष में कितने रंग होते हैं?",["5","6","7","8"],2],
+["किस गैस से पौधे भोजन बनाते हैं?",["ऑक्सीजन","CO2","हाइड्रोजन","हीलियम"],1],
+["भारत की मुद्रा क्या है?",["डॉलर","यूरो","रुपया","येन"],2],
+["किस देश को उगते सूरज का देश कहते हैं?",["चीन","जापान","भारत","नेपाल"],1],
+["सबसे तेज दौड़ने वाला स्थलीय जानवर?",["शेर","चीता","घोड़ा","हिरण"],1],
+["मानव हृदय में कितने कक्ष होते हैं?",["2","3","4","5"],2],
+["किस ग्रह के चारों ओर छल्ले प्रसिद्ध हैं?",["शनि","मंगल","बुध","पृथ्वी"],0],
+["कौन सा अंग रक्त साफ करता है?",["फेफड़ा","गुर्दा","हृदय","आँख"],1],
+["भारत का राष्ट्रीय वृक्ष?",["नीम","बरगद","पीपल","आम"],1],
+["बिहार की राजधानी?",["गया","पटना","मुजफ्फरपुर","भागलपुर"],1],
+["किस नदी को बिहार का शोक कहते हैं?",["गंगा","कोसी","सोन","गंडक"],1],
+["किसने गुरुत्वाकर्षण का नियम दिया?",["न्यूटन","आइंस्टीन","गैलीलियो","एडिसन"],0],
+["कंप्यूटर की स्थायी मेमोरी?",["RAM","ROM","Cache","Register"],1],
+["विश्व पर्यावरण दिवस कब है?",["5 जून","15 अगस्त","2 अक्टूबर","22 अप्रैल"],0],
+["भारत छोड़ो आंदोलन कब हुआ?",["1930","1942","1947","1919"],1],
+["किस विटामिन की कमी से स्कर्वी होता है?",["A","B","C","D"],2],
+["विश्व का सबसे ऊँचा पर्वत?",["K2","एवरेस्ट","कंचनजंघा","नंदा देवी"],1],
+["चंद्रमा पर कदम रखने वाले पहले व्यक्ति?",["नील आर्मस्ट्रांग","यूरी गागरिन","बज एल्ड्रिन","कल्पना चावला"],0],
+["भारत का राष्ट्रीय जलीय जीव?",["डॉल्फिन","शार्क","कछुआ","मगरमच्छ"],0],
+["किस ग्रह पर जीवन ज्ञात है?",["मंगल","पृथ्वी","शुक्र","बुध"],1],
+["मानव शरीर का सबसे बड़ा अंग?",["हृदय","त्वचा","यकृत","फेफड़ा"],1],
+["किस देश में पिरामिड प्रसिद्ध हैं?",["भारत","मिस्र","जापान","फ्रांस"],1],
+["विश्व का सबसे बड़ा महाद्वीप?",["अफ्रीका","एशिया","यूरोप","ऑस्ट्रेलिया"],1],
+["किस धातु का रासायनिक संकेत Au है?",["चाँदी","सोना","लोहा","तांबा"],1],
+["भारत का स्वतंत्रता दिवस?",["26 जनवरी","15 अगस्त","2 अक्टूबर","14 नवंबर"],1],
+["गणतंत्र दिवस कब मनाया जाता है?",["15 अगस्त","26 जनवरी","5 सितंबर","1 मई"],1],
+["किस वैज्ञानिक ने रेडियम की खोज की?",["मैरी क्यूरी","न्यूटन","डार्विन","एडिसन"],0],
+["पृथ्वी सूर्य की परिक्रमा कितने दिन में करती है?",["24","30","365","100"],2],
+["सबसे छोटी हड्डी कहाँ होती है?",["कान","हाथ","पैर","नाक"],0],
+["किस जीव के आठ पैर होते हैं?",["चींटी","मकड़ी","तितली","मधुमक्खी"],1],
+["किस गैस को हँसाने वाली गैस कहते हैं?",["नाइट्रस ऑक्साइड","ऑक्सीजन","CO2","नाइट्रोजन"],0],
+["भारत का पहला उपग्रह?",["रोहिणी","आर्यभट्ट","चंद्रयान","मंगलयान"],1],
+["किस शहर को गुलाबी नगरी कहते हैं?",["दिल्ली","जयपुर","आगरा","लखनऊ"],1],
+["किस ग्रह को पृथ्वी का जुड़वाँ कहते हैं?",["मंगल","शुक्र","बुध","शनि"],1],
+["कौन सा रक्त समूह सार्वभौमिक दाता कहलाता है?",["AB+","O-","A+","B-"],1],
+["भारत की सबसे लंबी नदी?",["यमुना","गंगा","गोदावरी","नर्मदा"],1],
+["किसने टेलीफोन का आविष्कार किया?",["बेल","न्यूटन","मार्कोनी","एडिसन"],0],
+["किस पक्षी को शांति का प्रतीक कहते हैं?",["कौआ","कबूतर","मोर","बाज"],1],
+["कौन सा अंग साँस लेने में मदद करता है?",["हृदय","फेफड़े","गुर्दा","पेट"],1],
+["भारत का राष्ट्रीय खेल आधिकारिक रूप से घोषित है?",["हॉकी","क्रिकेट","कोई नहीं","कबड्डी"],2],
+["किस महासागर में बरमूडा त्रिकोण है?",["प्रशांत","अटलांटिक","हिंद","आर्कटिक"],1],
+["किस रंग को मिलाकर हरा बनता है?",["लाल+नीला","पीला+नीला","लाल+पीला","सफेद+काला"],1],
+["कौन सा ग्रह सबसे गर्म है?",["बुध","शुक्र","मंगल","बृहस्पति"],1],
+["किस देश की राजधानी काठमांडू है?",["नेपाल","भूटान","बांग्लादेश","श्रीलंका"],0],
+["भारत में शिक्षक दिवस कब है?",["5 सितंबर","14 नवंबर","2 अक्टूबर","15 अगस्त"],0],
+["किस जीव को उभयचर कहते हैं?",["मेंढक","शेर","मछली","साँप"],0],
+["DNA का पूरा नाम क्या है?",["Deoxyribonucleic Acid","Digital Network Area","Data Numeric Acid","इनमें से कोई नहीं"],0],
+["किसने विकासवाद का सिद्धांत दिया?",["डार्विन","न्यूटन","आइंस्टीन","बोर"],0],
+["भारत का पहला चंद्र मिशन?",["मंगलयान","चंद्रयान-1","आदित्य","गगनयान"],1],
+["कौन सा ग्रह सूर्य के सबसे पास है?",["शुक्र","बुध","पृथ्वी","मंगल"],1],
+["किस नदी पर भाखड़ा नांगल बाँध है?",["सतलुज","गंगा","यमुना","कोसी"],0],
+["भारत का सबसे बड़ा रेगिस्तान?",["सहारा","थार","गोबी","कालाहारी"],1],
+["किसे मिसाइल मैन कहा जाता है?",["एपीजे अब्दुल कलाम","होमी भाभा","सीवी रमन","विक्रम साराभाई"],0],
+["किस ग्रह का एक दिन उसके साल से लंबा है?",["शुक्र","मंगल","पृथ्वी","शनि"],0],
+["प्रकाश की गति सबसे अधिक किसमें होती है?",["पानी","काँच","निर्वात","हवा"],2],
+["कौन सा तत्व सबसे हल्का है?",["ऑक्सीजन","हाइड्रोजन","हीलियम","कार्बन"],1],
+["किस भारतीय को नोबेल पुरस्कार मिला था?",["सीवी रमन","सभी विकल्प गलत","रवींद्रनाथ टैगोर","इनमें से दो"],2],
+["किस विटामिन की कमी से रतौंधी होती है?",["A","B","C","D"],0],
+["भारत का पहला परमाणु परीक्षण किस वर्ष हुआ?",["1965","1974","1984","1998"],1],
+["कौन सा देश क्षेत्रफल में सबसे बड़ा है?",["चीन","कनाडा","रूस","भारत"],2],
+["किसे भारत का लौह पुरुष कहते हैं?",["नेहरू","सरदार पटेल","गांधी","बोस"],1],
+["किस शहर में चारमीनार है?",["हैदराबाद","दिल्ली","मुंबई","चेन्नई"],0],
+["किस धातु का संकेत Fe है?",["सोना","लोहा","चाँदी","तांबा"],1],
+["मानव शरीर में रक्त का रंग लाल किससे होता है?",["हीमोग्लोबिन","प्लाज्मा","पानी","कैल्शियम"],0],
+["भारत की पहली महिला प्रधानमंत्री?",["प्रतिभा पाटिल","इंदिरा गांधी","सरोजिनी नायडू","सुषमा स्वराज"],1],
+["किस देश की संसद को डायट कहते हैं?",["जापान","चीन","रूस","फ्रांस"],0],
+["किस ग्रह का सबसे बड़ा उपग्रह गैनीमीड है?",["शनि","बृहस्पति","मंगल","नेपच्यून"],1],
+["किसने पेनिसिलिन की खोज की?",["फ्लेमिंग","पाश्चर","क्यूरी","डार्विन"],0],
+["कौन सा महासागर सबसे छोटा है?",["आर्कटिक","हिंद","अटलांटिक","प्रशांत"],0],
+["विश्व स्वास्थ्य संगठन का मुख्यालय कहाँ है?",["लंदन","जिनेवा","न्यूयॉर्क","पेरिस"],1],
+["भारत का पहला कृत्रिम उपग्रह कौन था?",["आर्यभट्ट","रोहिणी","भास्कर","इनसैट"],0],
+["किस खेल में शटल कॉक का उपयोग होता है?",["टेनिस","बैडमिंटन","क्रिकेट","हॉकी"],1],
+["भारत की सिलिकॉन वैली किस शहर को कहते हैं?",["मुंबई","बेंगलुरु","पुणे","हैदराबाद"],1],
+["किसने आवर्त सारणी बनाई?",["मेंडलीफ","डाल्टन","रदरफोर्ड","बोर"],0]
+];
 
-function show(id){
- $(id).classList.remove("hidden");
+// =====================================
+// DEMO GLOBAL RANKING
+// =====================================
+const names=[
+"Aarav","Vivaan","Aditya","Arjun","Sai","Reyansh","Ayaan","Krishna",
+"Ishaan","Shaurya","Atharv","Kabir","Rudra","Anaya","Diya","Myra",
+"Anika","Kiara","Saanvi","Pari","Manav","Rahul","Rohan","Prince",
+"Ansh","Dev","Aryan","Karan","Ritik","Abhay","Nikhil","Harsh"
+];
+
+let bots=[];
+function createBots(){
+ bots=Array.from({length:99},(_,i)=>({
+ name:names[i%names.length],
+ id:String(1000+Math.floor(Math.random()*8999)),
+ score:Math.floor(Math.random()*100),
+ simulated:true
+ }));
+ updateLeaderboard();
 }
 
-function hide(id){
- $(id).classList.add("hidden");
-}
-
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-
-/* REAL GLOBAL LEADERBOARD */
-
-async function renderBoard(){
-
- $("leaderboard").innerHTML=
- '<p class="muted">🌐 Global Ranking लोड हो रही है...</p>';
-
- try{
-
-  const {data,error}=await db
-   .from("mind_master_scores")
-   .select("player_name,gamer_id,completed_questions,score")
-   .order("score",{ascending:false})
-   .order("completed_questions",{ascending:false})
-   .limit(100);
-
-  if(error) throw error;
-
-  if(!data || data.length===0){
-
-   $("leaderboard").innerHTML=
-   '<p class="muted">अभी कोई असली खिलाड़ी नहीं है। पहले Champion बनो!</p>';
-
-   $("connectionStatus").textContent="🟢 Global Server Connected";
-   return;
-  }
-
-  $("leaderboard").innerHTML=
-   '<div style="overflow-x:auto"><table><thead><tr>'+
-   '<th>RANK</th>'+
-   '<th>PLAYER</th>'+
-   '<th>STAGE</th>'+
-   '<th>SCORE</th>'+
-   '</tr></thead><tbody>'+
-
-   data.map((p,i)=>{
-
-    const completed=Math.max(
-     0,Math.min(4,Number(p.completed_questions)||0)
-    );
-
-    return `
-     <tr>
-      <td>${i===0?"👑 #1":"#"+(i+1)}</td>
-      <td>${escapeHtml(p.player_name)}<br>
-       <small>${escapeHtml(p.gamer_id)}</small>
-      </td>
-      <td>${stageNames[completed]}</td>
-      <td>${Number(p.score)||0}</td>
-     </tr>
-    `;
-
-   }).join("")+
-
-   '</tbody></table></div>';
-
-  $("connectionStatus").textContent=
-   "🟢 REAL GLOBAL SERVER CONNECTED • TOP 100 UPDATED";
-
- }catch(error){
-
-  console.error("Leaderboard Error:",error);
-
-  $("leaderboard").innerHTML=
-   '<p class="muted">Real Leaderboard लोड नहीं हुई। Supabase Database या Connection जाँचें।</p>';
-
-  $("connectionStatus").textContent="🔴 Server connection error";
- }
-}
-
-
-/* SAVE PLAYER SCORE */
-
-async function saveScore(){
-
- const entry={
-  p_gamer_id:gamer,
-  p_player_name:player,
-  p_completed_questions:stage,
-  p_score:stage*100
- };
-
- try{
-
-  const {error}=await db.rpc(
-   "submit_mind_master_score",
-   entry
-  );
-
-  if(error) throw error;
-
-  await renderBoard();
-
-  $("connectionStatus").textContent=
-   "🟢 Score successfully saved to Global Ranking";
-
- }catch(error){
-
-  console.error("Score Save Error:",error);
-
-  $("connectionStatus").textContent=
-   "🔴 Score save failed: "+error.message;
-
-  $("resultText").textContent +=
-   " Score Global Ranking में सेव नहीं हो पाया।";
- }
-}
-
-
-/* START QUESTION */
-
-function startQuestion(){
-
- locked=false;
- seconds=10;
-
- const q=questions[stage];
-
- $("roundLabel").textContent=stages[stage].round;
- $("stageLabel").textContent=stages[stage].label;
- $("question").textContent=q.q;
- $("timer").textContent="10";
- $("bar").style.width="100%";
- $("feedback").textContent="";
- $("answers").innerHTML="";
-
- q.a.forEach((answer,i)=>{
-
-  const b=document.createElement("button");
-
-  b.className="answer";
-  b.textContent=String.fromCharCode(65+i)+". "+answer;
-  b.onclick=()=>answerQuestion(i);
-
-  $("answers").appendChild(b);
+function updateLeaderboard(){
+ let all=[...bots];
+ if(currentPlayer)all.push({
+ name:currentPlayer.name,id:currentPlayer.id,
+ score:score,simulated:false
  });
+ all.sort((a,b)=>b.score-a.score);
+ document.getElementById("totalPlayers").textContent=all.length;
+ document.getElementById("leaderboard").innerHTML=all.slice(0,100).map((p,i)=>`
+ <div class="player">
+ <span>#${i+1} ${p.name} ${p.simulated?"": "⭐"}</span>
+ <span>ID: ${p.id} | ${p.score} pts</span>
+ </div>`).join("");
+ if(currentPlayer){
+ let r=all.findIndex(p=>p.id===currentPlayer.id);
+ document.getElementById("myRank").textContent=r+1;
+ document.getElementById("rank").textContent=r+1;
+ }
+}
 
- clearInterval(tick);
+// =====================================
+// PLAYER VERIFICATION
+// =====================================
+async function verifyPlayer(){
+ const id=document.getElementById("gamerId").value.trim();
+ const msg=document.getElementById("message");
+ if(!id){msg.textContent="Please enter Gamer ID";return;}
 
- tick=setInterval(()=>{
+ if(SUPABASE_URL.startsWith("PASTE_") ||
+    SUPABASE_ANON_KEY.startsWith("PASTE_")){
+   msg.textContent="Supabase URL और anon key जोड़ना बाकी है। Real verification अभी चालू नहीं है।";
+   return;
+ }
 
-  seconds--;
+ msg.textContent="Supabase database verification endpoint configure करना बाकी है।";
+}
 
-  $("timer").textContent=seconds;
-  $("bar").style.width=(seconds*10)+"%";
+// =====================================
+// GAME ENGINE
+// =====================================
+function startGame(){
+ if(!currentPlayer){
+ alert("पहले verified Gamer ID से login करें");
+ return;
+ }
+ score=0;
+ questionIndex=0;
+ questions=[...bank].sort(()=>Math.random()-.5);
+ document.getElementById("score").textContent=score;
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ showQuestion();
+}
 
-  if(seconds<=0){
-   finish(false,"समय समाप्त! 10 सेकंड के अंदर जवाब नहीं मिला।");
-  }
-
+function showQuestion(){
+ if(questionIndex>=questions.length){
+ endGame();return;
+ }
+ answered=false;
+ clearInterval(timer);
+ let q=questions[questionIndex];
+ document.getElementById("level").textContent=
+ "QUESTION "+(questionIndex+1)+" / 100";
+ document.getElementById("question").textContent=q[0];
+ document.getElementById("feedback").textContent="";
+ let html="";
+ q[1].forEach((option,i)=>{
+ html+=`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${option}</button>`;
+ });
+ document.getElementById("options").innerHTML=html;
+ seconds=10;
+ document.getElementById("timer").textContent=seconds;
+ timer=setInterval(()=>{
+ seconds--;
+ document.getElementById("timer").textContent=seconds;
+ if(seconds<=0){
+ clearInterval(timer);
+ answer(-1);
+ }
  },1000);
 }
 
-
-/* CHECK ANSWER */
-
-function answerQuestion(i){
-
- if(locked)return;
-
- const q=questions[stage];
- const buttons=[...$("answers").children];
-
- locked=true;
- clearInterval(tick);
-
- buttons.forEach((b,n)=>{
-
-  b.disabled=true;
-
-  if(n===q.c)b.classList.add("correct");
-  else if(n===i)b.classList.add("wrong");
-
+function answer(choice){
+ if(answered)return;
+ answered=true;
+ clearInterval(timer);
+ let q=questions[questionIndex];
+ let buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,i)=>{
+ b.disabled=true;
+ if(i===q[2])b.classList.add("correct");
+ if(i===choice && choice!==q[2])b.classList.add("wrong");
  });
-
- if(i===q.c){
-
-  $("feedback").textContent="सही जवाब! शानदार।";
-
-  setTimeout(()=>{
-   finish(true,"सही जवाब!");
-  },650);
-
+ if(choice===q[2]){
+ score+=10;
+ document.getElementById("feedback").textContent="✅ Correct! +10 points";
  }else{
-
-  setTimeout(()=>{
-   finish(false,"गलत जवाब! सही उत्तर हरे रंग में दिखाया गया है।");
-  },650);
-
+ document.getElementById("feedback").textContent="❌ Correct answer: "+q[1][q[2]];
  }
+ document.getElementById("score").textContent=score;
+ if(currentPlayer)currentPlayer.score=score;
+ updateLeaderboard();
+ questionIndex++;
+ setTimeout(showQuestion,1000);
 }
 
-
-/* FINISH ROUND */
-
-async function finish(correct,message){
-
- if(locked===false)locked=true;
-
- clearInterval(tick);
- hide("game");
- show("result");
-
- nextRoundPending=false;
-
- if(correct){
-
-  stage++;
-
-  if(stage===4){
-
-   $("resultTitle").textContent="👑 YOU ARE THE MIND MASTER!";
-
-   $("resultText").textContent=
-    "बधाई "+player+"! तुमने चारों Challenge Stages पूरे कर लिए।";
-
-   $("againBtn").textContent="PLAY AGAIN";
-
-  }else{
-
-   $("resultTitle").textContent="🔥 ROUND CLEARED!";
-
-   $("resultText").textContent=
-    message+" अब अगला राउंड: "+stages[stage].label;
-
-   $("againBtn").textContent="NEXT ROUND 🚀";
-   nextRoundPending=true;
-
-  }
-
- }else{
-
-  const failedAt=stage+1;
-  stage=0;
-
-  $("resultTitle").textContent="❌ CHALLENGE FAILED";
-
-  $("resultText").textContent=
-   message+" तुम Round "+failedAt+" में असफल हुए। तुम्हारी Progress RESET हो गई है। अब फिर शुरुआत से खेलना होगा।";
-
-  $("againBtn").textContent="START AGAIN 🔄";
-
- }
-
- await saveScore();
+function endGame(){
+ clearInterval(timer);
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("finalScore").textContent=score+" POINTS";
+ document.getElementById("finalRank").textContent=
+ "Your Global Rank: "+document.getElementById("myRank").textContent;
+ updateLeaderboard();
 }
 
+function showLeaderboard(){
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("leaderboard").scrollIntoView({behavior:"smooth"});
+}
 
-/* START BUTTON */
-
-$("startBtn").onclick=()=>{
-
- player=$("playerName").value.trim();
- gamer=$("gamerId").value.trim();
-
- if(!player||!gamer){
-  alert("Player Name और Gamer ID दोनों भरो।");
-  return;
- }
-
- if(gamer.length<5){
-  alert("Gamer ID कम से कम 5 अक्षर की होनी चाहिए।");
-  return;
- }
-
- stage=0;
-
- hide("setup");
- hide("result");
- show("game");
-
- startQuestion();
-};
-
-
-/* NEXT ROUND / PLAY AGAIN */
-
-$("againBtn").onclick=()=>{
-
- hide("result");
-
- if(nextRoundPending){
-
-  nextRoundPending=false;
-  show("game");
-  startQuestion();
-
- }else{
-
-  stage=0;
-  show("setup");
-
- }
-};
-
-
-/* LOAD REAL LEADERBOARD */
-
-renderBoard();
-
+// Simulated leaderboard changes periodically.
+// These are illustrative entries, not real accounts.
+createBots();
+setInterval(()=>{
+ bots.forEach(p=>{
+ p.score=Math.max(0,p.score+Math.floor(Math.random()*5)-2);
+ });
+ updateLeaderboard();
+},12000);
 </script>
 </body>
 </html>
