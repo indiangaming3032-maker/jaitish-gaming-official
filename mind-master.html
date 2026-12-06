@@ -51,18 +51,20 @@ button:disabled{opacity:.5}
 .player{
  display:flex;justify-content:space-between;
  padding:12px;border-bottom:1px solid #542344;
- gap:10px;font-size:14px;
+ gap:10px;font-size:13px;
 }
 .player:nth-child(1){color:#ffd700}
 .player:nth-child(2){color:#ddd}
 .player:nth-child(3){color:#cd7f32}
+.player.me{background:#4b123e;color:white;border:1px solid #ff1493}
 .muted{color:#aaa;font-size:12px;margin-top:10px}
 #message{margin:12px 0;color:#ff9bcf}
 #leaderboard{max-height:550px;overflow-y:auto}
+#feedback{margin-top:12px}
 @media(max-width:500px){
  body{padding:8px}
  .card{padding:14px}
- .player{font-size:12px}
+ .player{font-size:10px}
  h1{font-size:25px}
 }
 </style>
@@ -76,11 +78,11 @@ button:disabled{opacity:.5}
 </header>
 
 <section class="card" id="login">
-<h2>🔐 PLAYER VERIFICATION</h2>
-<p class="muted">Enter your registered Gamer Name and Gamer ID.</p>
+<h2>🔐 PLAYER ENTRY</h2>
+<p class="muted">Enter your Gamer Name and Gamer ID.</p>
 <input id="gamerName" placeholder="Enter Gamer Name" autocomplete="off">
 <input id="gamerId" placeholder="Enter Gamer ID" autocomplete="off">
-<button onclick="verifyPlayer()">VERIFY & START</button>
+<button onclick="verifyPlayer()">ENTER & START</button>
 <p id="message"></p>
 </section>
 
@@ -94,7 +96,7 @@ button:disabled{opacity:.5}
 <div id="timer">10</div>
 <p class="muted">SECONDS LEFT</p>
 </div>
-<p id="level" style="color:#ff69b4;margin-top:20px">LEVEL 1</p>
+<p id="level" style="color:#ff69b4;margin-top:20px">QUESTION 1</p>
 <div class="question" id="question">Question loading...</div>
 <div id="options"></div>
 <p id="feedback"></p>
@@ -111,34 +113,20 @@ button:disabled{opacity:.5}
 
 <section class="card">
 <h2>🌍 GLOBAL PLAYER RANKING</h2>
+<p class="muted">JAITISH GAMING • PLAYER LEADERBOARD</p>
 <div class="stats">
-<div class="stat">PLAYERS<strong id="totalPlayers">100</strong></div>
+<div class="stat">PLAYERS<strong id="totalPlayers">1000</strong></div>
 <div class="stat">YOUR RANK<strong id="myRank">--</strong></div>
 </div>
 <div id="leaderboard" style="margin-top:15px"></div>
-<p class="muted">Illustrative simulated rankings. These entries are not verified real accounts.</p>
+<p class="muted">Demo leaderboard: simulated entries, not verified real accounts.</p>
 </section>
-
 </div>
 
 <script>
 // =====================================
-// REGISTERED PLAYER LIST
-// Add real registered names and IDs here.
-// This is local demo verification only.
-// =====================================
-
-const registeredPlayers = [
- {id:"6850",name:"Jaitish"},
- {id:"3555",name:"Prince"},
- {id:"7444",name:"Rahul"},
- {id:"1111",name:"Aarav"}
-];
-
-// =====================================
 // GAME VARIABLES
 // =====================================
-
 let currentPlayer=null;
 let score=0;
 let questionIndex=0;
@@ -147,11 +135,11 @@ let timer=null;
 let seconds=10;
 let answered=false;
 let bots=[];
+let gameEnded=false;
 
 // =====================================
 // 100 GK QUESTIONS
 // =====================================
-
 const bank=[
 ["भारत की राजधानी क्या है?",["मुंबई","नई दिल्ली","पटना","जयपुर"],1],
 ["भारत का राष्ट्रीय पशु कौन है?",["शेर","हाथी","बाघ","घोड़ा"],2],
@@ -256,57 +244,15 @@ const bank=[
 ];
 
 // =====================================
-// SIMULATED LEADERBOARD
+// DEMO LEADERBOARD
 // =====================================
-
 const names=[
 "Aarav","Vivaan","Aditya","Arjun","Sai","Reyansh","Ayaan","Krishna",
 "Ishaan","Shaurya","Atharv","Kabir","Rudra","Anaya","Diya","Myra",
 "Anika","Kiara","Saanvi","Pari","Manav","Rahul","Rohan","Prince",
-"Ansh","Dev","Aryan","Karan","Ritik","Abhay","Nikhil","Harsh"
+"Ansh","Dev","Aryan","Karan","Ritik","Abhay","Nikhil","Harsh",
+"Shivam","Ravi","Aman","Yash","Dhruv","Samar","Aarush","Veer"
 ];
-
-function randomId(){
- return String(Math.floor(1000+Math.random()*9000));
-}
-
-function createBots(){
- bots=Array.from({length:99},()=>({
- name:names[Math.floor(Math.random()*names.length)],
- id:randomId(),
- score:Math.floor(Math.random()*100),
- simulated:true
- }));
- updateLeaderboard();
-}
-
-function updateLeaderboard(){
- let all=[...bots];
- if(currentPlayer){
- all.push({
- name:currentPlayer.name,
- id:currentPlayer.id,
- score:score,
- simulated:false
- });
- }
- all.sort((a,b)=>b.score-a.score);
- document.getElementById("totalPlayers").textContent=all.length;
-
- document.getElementById("leaderboard").innerHTML=
- all.slice(0,100).map((p,i)=>`
- <div class="player">
- <span>#${i+1} ${escapeHTML(p.name)} ${p.simulated?"":"⭐"}</span>
- <span>ID: ${escapeHTML(p.id)} | ${p.score} pts</span>
- </div>
- `).join("");
-
- if(currentPlayer){
- let r=all.findIndex(p=>!p.simulated && p.id===currentPlayer.id);
- document.getElementById("myRank").textContent=r+1;
- document.getElementById("rank").textContent=r+1;
- }
-}
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
@@ -315,149 +261,236 @@ function escapeHTML(value){
  }[c]));
 }
 
-// =====================================
-// PLAYER VERIFICATION
-// =====================================
+function randomId(){
+ return String(Math.floor(1000+Math.random()*9000));
+}
 
+function createBots(){
+ bots=Array.from({length:1000},(_,i)=>({
+ name:names[Math.floor(Math.random()*names.length)]+"_"+String(i+1).padStart(3,"0"),
+ id:randomId(),
+ score:Math.floor(Math.random()*950),
+ simulated:true
+ }));
+ updateLeaderboard();
+}
+
+function getLeaderboard(){
+ let list=bots.slice(0,currentPlayer?999:1000).map(p=>({...p}));
+
+ if(currentPlayer){
+  const me={
+   name:currentPlayer.name,
+   id:currentPlayer.id,
+   score:score,
+   simulated:false
+  };
+
+  if(currentPlayer.failed && currentPlayer.failedRank){
+   list.sort((a,b)=>b.score-a.score);
+   list.splice(currentPlayer.failedRank-1,0,me);
+  }else{
+   list.push(me);
+   list.sort((a,b)=>b.score-a.score);
+  }
+ }
+ return list.slice(0,1000);
+}
+
+function updateLeaderboard(){
+ const all=getLeaderboard();
+
+ document.getElementById("totalPlayers").textContent="1000";
+
+ const html=all.map((p,i)=>{
+  const mine=!p.simulated && currentPlayer && p.id===currentPlayer.id;
+  return `<div class="player ${mine?"me":""}">
+   <span>#${i+1} ${escapeHTML(p.name)} ${mine?"⭐ YOU":""}</span>
+   <span>ID: ${escapeHTML(p.id)} | ${p.score} pts</span>
+  </div>`;
+ }).join("");
+
+ document.getElementById("leaderboard").innerHTML=html;
+
+ if(currentPlayer){
+  const myIndex=all.findIndex(p=>!p.simulated && p.id===currentPlayer.id);
+  const rank=myIndex>=0?myIndex+1:"--";
+  document.getElementById("myRank").textContent=rank;
+  document.getElementById("rank").textContent=rank;
+ }
+}
+
+// =====================================
+// PLAYER ENTRY
+// =====================================
 function verifyPlayer(){
  const id=document.getElementById("gamerId").value.trim();
  const name=document.getElementById("gamerName").value.trim();
  const msg=document.getElementById("message");
 
  if(!name || !id){
- msg.textContent="❌ Gamer Name और Gamer ID दोनों भरो!";
- return;
- }
-
- const player=registeredPlayers.find(p=>
- p.id===id && p.name.toLowerCase()===name.toLowerCase()
- );
-
- if(!player){
- msg.textContent="❌ Invalid Gamer Name या Gamer ID!";
- return;
+  msg.textContent="❌ Gamer Name और Gamer ID दोनों भरो!";
+  return;
  }
 
  currentPlayer={
- id:player.id,
- name:player.name,
- score:0
+  id:id,
+  name:name,
+  score:0,
+  failed:false,
+  failedRank:null
  };
 
- document.getElementById("playerName").textContent=player.name;
- msg.textContent="✅ Verification Successful!";
- updateLeaderboard();
+ document.getElementById("playerName").textContent=name;
+ msg.textContent="✅ Player entry successful!";
  startGame();
 }
 
 // =====================================
 // GAME ENGINE
 // =====================================
-
 function startGame(){
  if(!currentPlayer){
- alert("पहले registered Gamer ID verify करें!");
- return;
+  document.getElementById("login").classList.remove("hidden");
+  return;
  }
 
  clearInterval(timer);
  score=0;
  questionIndex=0;
  answered=false;
+ gameEnded=false;
+
+ currentPlayer.score=0;
+ currentPlayer.failed=false;
+ currentPlayer.failedRank=null;
+
+ // हर नए गेम में leaderboard के demo players बदलेंगे
+ createBots();
 
  questions=[...bank].sort(()=>Math.random()-.5);
 
- document.getElementById("score").textContent=score;
+ document.getElementById("score").textContent="0";
+ document.getElementById("playerName").textContent=currentPlayer.name;
  document.getElementById("login").classList.add("hidden");
  document.getElementById("result").classList.add("hidden");
  document.getElementById("game").classList.remove("hidden");
 
  updateLeaderboard();
  showQuestion();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function showQuestion(){
+ if(gameEnded)return;
+
  if(questionIndex>=questions.length){
- endGame();
- return;
+  endGame(false);
+  return;
  }
 
  answered=false;
  clearInterval(timer);
 
- let q=questions[questionIndex];
+ const q=questions[questionIndex];
 
  document.getElementById("level").textContent=
  "QUESTION "+(questionIndex+1)+" / "+questions.length;
 
  document.getElementById("question").textContent=q[0];
  document.getElementById("feedback").textContent="";
-
  document.getElementById("options").innerHTML="";
 
  q[1].forEach((option,i)=>{
- let btn=document.createElement("button");
- btn.className="option";
- btn.textContent=String.fromCharCode(65+i)+". "+option;
- btn.onclick=()=>answer(i);
- document.getElementById("options").appendChild(btn);
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+i)+". "+option;
+  btn.onclick=()=>answer(i);
+  document.getElementById("options").appendChild(btn);
  });
 
  seconds=10;
  document.getElementById("timer").textContent=seconds;
 
  timer=setInterval(()=>{
- seconds--;
- document.getElementById("timer").textContent=seconds;
- if(seconds<=0){
- clearInterval(timer);
- answer(-1);
- }
+  seconds--;
+  document.getElementById("timer").textContent=seconds;
+
+  if(seconds<=0){
+   clearInterval(timer);
+   answer(-1);
+  }
  },1000);
 }
 
+// =====================================
+// ANSWER CHECK
+// =====================================
 function answer(choice){
- if(answered)return;
+ if(answered || gameEnded)return;
+
  answered=true;
  clearInterval(timer);
 
- let q=questions[questionIndex];
- let buttons=document.querySelectorAll(".option");
+ const q=questions[questionIndex];
+ const buttons=document.querySelectorAll(".option");
 
  buttons.forEach((b,i)=>{
- b.disabled=true;
- if(i===q[2])b.classList.add("correct");
- if(i===choice && choice!==q[2])b.classList.add("wrong");
+  b.disabled=true;
+  if(i===q[2])b.classList.add("correct");
+  if(i===choice && choice!==q[2])b.classList.add("wrong");
  });
 
  if(choice===q[2]){
- score+=10;
- document.getElementById("feedback").textContent="✅ Correct! +10 points";
+  score+=10;
+  currentPlayer.score=score;
+  document.getElementById("feedback").textContent="✅ Correct! +10 points";
+  document.getElementById("score").textContent=score;
+
+  updateLeaderboard();
+  questionIndex++;
+
+  setTimeout(()=>{
+   if(!gameEnded)showQuestion();
+  },700);
+
  }else{
- document.getElementById("feedback").textContent=
- "❌ Correct answer: "+q[1][q[2]];
+  currentPlayer.failed=true;
+  currentPlayer.failedRank=650+Math.floor(Math.random()*351);
+
+  document.getElementById("feedback").textContent=
+   choice===-1?"⏰ TIME UP! GAME OVER!":"❌ WRONG ANSWER! GAME OVER!";
+
+  updateLeaderboard();
+
+  setTimeout(()=>endGame(true),700);
  }
-
- document.getElementById("score").textContent=score;
- if(currentPlayer)currentPlayer.score=score;
-
- updateLeaderboard();
- questionIndex++;
-
- setTimeout(showQuestion,1000);
 }
 
-function endGame(){
+// =====================================
+// GAME RESULT
+// =====================================
+function endGame(failed=false){
+ if(gameEnded)return;
+ gameEnded=true;
  clearInterval(timer);
 
  document.getElementById("game").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
 
  document.getElementById("finalScore").textContent=score+" POINTS";
- document.getElementById("finalRank").textContent=
- "Your Global Rank: "+document.getElementById("myRank").textContent;
 
- updateLeaderboard();
+ if(failed){
+  document.getElementById("finalRank").textContent=
+   "GAME OVER! Your Final Rank: #"+currentPlayer.failedRank;
+ }else{
+  updateLeaderboard();
+  document.getElementById("finalRank").textContent=
+   "Challenge Completed! Your Global Rank: #"+
+   document.getElementById("myRank").textContent;
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function showLeaderboard(){
@@ -468,31 +501,30 @@ function showLeaderboard(){
 
 function logout(){
  clearInterval(timer);
+ gameEnded=true;
  currentPlayer=null;
  score=0;
+
  document.getElementById("result").classList.add("hidden");
  document.getElementById("game").classList.add("hidden");
  document.getElementById("login").classList.remove("hidden");
+
  document.getElementById("gamerName").value="";
  document.getElementById("gamerId").value="";
  document.getElementById("message").textContent="";
  document.getElementById("playerName").textContent="Player";
+ document.getElementById("score").textContent="0";
+ document.getElementById("rank").textContent="--";
  document.getElementById("myRank").textContent="--";
- updateLeaderboard();
+
+ createBots();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// Update simulated ranking periodically.
-// This is only a visual simulation, not real online activity.
+// =====================================
+// INITIAL LOAD
+// =====================================
 createBots();
-
-setInterval(()=>{
- bots.forEach(p=>{
- p.score=Math.max(0,p.score+Math.floor(Math.random()*5)-2);
- });
- updateLeaderboard();
-},12000);
-
 </script>
 </body>
 </html>
