@@ -1,11 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JAITISH MIND MASTER | GK Challenge</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -37,7 +36,7 @@ button:hover{background:#c90070}
 button:disabled{opacity:.5}
 .hidden{display:none!important}
 .stats{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap}
-.stat{background:#290d29;padding:15px;border-radius:10px;text-align:center;flex:1}
+.stat{background:#290d29;padding:15px;border-radius:10px;text-align:center;flex:1;min-width:100px}
 .stat strong{display:block;color:#ff69b4;font-size:23px}
 .question{font-size:21px;line-height:1.5;margin:18px 0}
 .option{
@@ -59,9 +58,15 @@ button:disabled{opacity:.5}
 .player:nth-child(3){color:#cd7f32}
 .muted{color:#aaa;font-size:12px;margin-top:10px}
 #message{margin:12px 0;color:#ff9bcf}
+#leaderboard{max-height:550px;overflow-y:auto}
+@media(max-width:500px){
+ body{padding:8px}
+ .card{padding:14px}
+ .player{font-size:12px}
+ h1{font-size:25px}
+}
 </style>
 </head>
-
 <body>
 <div class="container">
 
@@ -71,25 +76,24 @@ button:disabled{opacity:.5}
 </header>
 
 <section class="card" id="login">
-<h2>🔐 Player Verification</h2>
-<input id="gamerId" placeholder="Enter Gamer ID">
+<h2>🔐 PLAYER VERIFICATION</h2>
+<p class="muted">Enter your registered Gamer Name and Gamer ID.</p>
+<input id="gamerName" placeholder="Enter Gamer Name" autocomplete="off">
+<input id="gamerId" placeholder="Enter Gamer ID" autocomplete="off">
 <button onclick="verifyPlayer()">VERIFY & START</button>
 <p id="message"></p>
-<p class="muted">Verified players only. Connect your Supabase project to enable real ID verification.</p>
 </section>
 
 <section class="card hidden" id="game">
 <div class="stats">
 <div class="stat">PLAYER<strong id="playerName">Player</strong></div>
 <div class="stat">SCORE<strong id="score">0</strong></div>
-<div class="stat">RANK<strong id="rank">100</strong></div>
+<div class="stat">RANK<strong id="rank">--</strong></div>
 </div>
-
 <div style="text-align:center;margin-top:20px">
 <div id="timer">10</div>
 <p class="muted">SECONDS LEFT</p>
 </div>
-
 <p id="level" style="color:#ff69b4;margin-top:20px">LEVEL 1</p>
 <div class="question" id="question">Question loading...</div>
 <div id="options"></div>
@@ -102,6 +106,7 @@ button:disabled{opacity:.5}
 <p id="finalRank"></p>
 <button onclick="startGame()">PLAY AGAIN</button>
 <button onclick="showLeaderboard()">GLOBAL RANKING</button>
+<button onclick="logout()">LOG OUT</button>
 </section>
 
 <section class="card">
@@ -111,21 +116,28 @@ button:disabled{opacity:.5}
 <div class="stat">YOUR RANK<strong id="myRank">--</strong></div>
 </div>
 <div id="leaderboard" style="margin-top:15px"></div>
-<p class="muted">Simulated leaderboard entries are illustrative, not verified real users. Real player results require a connected database.</p>
+<p class="muted">Illustrative simulated rankings. These entries are not verified real accounts.</p>
 </section>
 
 </div>
 
 <script>
 // =====================================
-// SUPABASE CONFIGURATION
+// REGISTERED PLAYER LIST
+// Add real registered names and IDs here.
+// This is local demo verification only.
 // =====================================
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
 
-// Real verification requires a configured Supabase
-// database table and secure verification policy.
-// This page does not pretend IDs are verified.
+const registeredPlayers = [
+ {id:"6850",name:"Jaitish"},
+ {id:"3555",name:"Prince"},
+ {id:"7444",name:"Rahul"},
+ {id:"1111",name:"Aarav"}
+];
+
+// =====================================
+// GAME VARIABLES
+// =====================================
 
 let currentPlayer=null;
 let score=0;
@@ -134,10 +146,12 @@ let questions=[];
 let timer=null;
 let seconds=10;
 let answered=false;
+let bots=[];
 
 // =====================================
 // 100 GK QUESTIONS
 // =====================================
+
 const bank=[
 ["भारत की राजधानी क्या है?",["मुंबई","नई दिल्ली","पटना","जयपुर"],1],
 ["भारत का राष्ट्रीय पशु कौन है?",["शेर","हाथी","बाघ","घोड़ा"],2],
@@ -242,8 +256,9 @@ const bank=[
 ];
 
 // =====================================
-// DEMO GLOBAL RANKING
+// SIMULATED LEADERBOARD
 // =====================================
+
 const names=[
 "Aarav","Vivaan","Aditya","Arjun","Sai","Reyansh","Ayaan","Krishna",
 "Ishaan","Shaurya","Atharv","Kabir","Rudra","Anaya","Diya","Myra",
@@ -251,11 +266,14 @@ const names=[
 "Ansh","Dev","Aryan","Karan","Ritik","Abhay","Nikhil","Harsh"
 ];
 
-let bots=[];
+function randomId(){
+ return String(Math.floor(1000+Math.random()*9000));
+}
+
 function createBots(){
- bots=Array.from({length:99},(_,i)=>({
- name:names[i%names.length],
- id:String(1000+Math.floor(Math.random()*8999)),
+ bots=Array.from({length:99},()=>({
+ name:names[Math.floor(Math.random()*names.length)],
+ id:randomId(),
  score:Math.floor(Math.random()*100),
  simulated:true
  }));
@@ -264,77 +282,130 @@ function createBots(){
 
 function updateLeaderboard(){
  let all=[...bots];
- if(currentPlayer)all.push({
- name:currentPlayer.name,id:currentPlayer.id,
- score:score,simulated:false
+ if(currentPlayer){
+ all.push({
+ name:currentPlayer.name,
+ id:currentPlayer.id,
+ score:score,
+ simulated:false
  });
+ }
  all.sort((a,b)=>b.score-a.score);
  document.getElementById("totalPlayers").textContent=all.length;
- document.getElementById("leaderboard").innerHTML=all.slice(0,100).map((p,i)=>`
+
+ document.getElementById("leaderboard").innerHTML=
+ all.slice(0,100).map((p,i)=>`
  <div class="player">
- <span>#${i+1} ${p.name} ${p.simulated?"": "⭐"}</span>
- <span>ID: ${p.id} | ${p.score} pts</span>
- </div>`).join("");
+ <span>#${i+1} ${escapeHTML(p.name)} ${p.simulated?"":"⭐"}</span>
+ <span>ID: ${escapeHTML(p.id)} | ${p.score} pts</span>
+ </div>
+ `).join("");
+
  if(currentPlayer){
- let r=all.findIndex(p=>p.id===currentPlayer.id);
+ let r=all.findIndex(p=>!p.simulated && p.id===currentPlayer.id);
  document.getElementById("myRank").textContent=r+1;
  document.getElementById("rank").textContent=r+1;
  }
 }
 
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
 // =====================================
 // PLAYER VERIFICATION
 // =====================================
-async function verifyPlayer(){
- const id=document.getElementById("gamerId").value.trim();
- const msg=document.getElementById("message");
- if(!id){msg.textContent="Please enter Gamer ID";return;}
 
- if(SUPABASE_URL.startsWith("PASTE_") ||
-    SUPABASE_ANON_KEY.startsWith("PASTE_")){
-   msg.textContent="Supabase URL और anon key जोड़ना बाकी है। Real verification अभी चालू नहीं है।";
-   return;
+function verifyPlayer(){
+ const id=document.getElementById("gamerId").value.trim();
+ const name=document.getElementById("gamerName").value.trim();
+ const msg=document.getElementById("message");
+
+ if(!name || !id){
+ msg.textContent="❌ Gamer Name और Gamer ID दोनों भरो!";
+ return;
  }
 
- msg.textContent="Supabase database verification endpoint configure करना बाकी है।";
+ const player=registeredPlayers.find(p=>
+ p.id===id && p.name.toLowerCase()===name.toLowerCase()
+ );
+
+ if(!player){
+ msg.textContent="❌ Invalid Gamer Name या Gamer ID!";
+ return;
+ }
+
+ currentPlayer={
+ id:player.id,
+ name:player.name,
+ score:0
+ };
+
+ document.getElementById("playerName").textContent=player.name;
+ msg.textContent="✅ Verification Successful!";
+ updateLeaderboard();
+ startGame();
 }
 
 // =====================================
 // GAME ENGINE
 // =====================================
+
 function startGame(){
  if(!currentPlayer){
- alert("पहले verified Gamer ID से login करें");
+ alert("पहले registered Gamer ID verify करें!");
  return;
  }
+
+ clearInterval(timer);
  score=0;
  questionIndex=0;
+ answered=false;
+
  questions=[...bank].sort(()=>Math.random()-.5);
+
  document.getElementById("score").textContent=score;
  document.getElementById("login").classList.add("hidden");
  document.getElementById("result").classList.add("hidden");
  document.getElementById("game").classList.remove("hidden");
+
+ updateLeaderboard();
  showQuestion();
 }
 
 function showQuestion(){
  if(questionIndex>=questions.length){
- endGame();return;
+ endGame();
+ return;
  }
+
  answered=false;
  clearInterval(timer);
+
  let q=questions[questionIndex];
+
  document.getElementById("level").textContent=
- "QUESTION "+(questionIndex+1)+" / 100";
+ "QUESTION "+(questionIndex+1)+" / "+questions.length;
+
  document.getElementById("question").textContent=q[0];
  document.getElementById("feedback").textContent="";
- let html="";
+
+ document.getElementById("options").innerHTML="";
+
  q[1].forEach((option,i)=>{
- html+=`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${option}</button>`;
+ let btn=document.createElement("button");
+ btn.className="option";
+ btn.textContent=String.fromCharCode(65+i)+". "+option;
+ btn.onclick=()=>answer(i);
+ document.getElementById("options").appendChild(btn);
  });
- document.getElementById("options").innerHTML=html;
+
  seconds=10;
  document.getElementById("timer").textContent=seconds;
+
  timer=setInterval(()=>{
  seconds--;
  document.getElementById("timer").textContent=seconds;
@@ -349,52 +420,79 @@ function answer(choice){
  if(answered)return;
  answered=true;
  clearInterval(timer);
+
  let q=questions[questionIndex];
  let buttons=document.querySelectorAll(".option");
+
  buttons.forEach((b,i)=>{
  b.disabled=true;
  if(i===q[2])b.classList.add("correct");
  if(i===choice && choice!==q[2])b.classList.add("wrong");
  });
+
  if(choice===q[2]){
  score+=10;
  document.getElementById("feedback").textContent="✅ Correct! +10 points";
  }else{
- document.getElementById("feedback").textContent="❌ Correct answer: "+q[1][q[2]];
+ document.getElementById("feedback").textContent=
+ "❌ Correct answer: "+q[1][q[2]];
  }
+
  document.getElementById("score").textContent=score;
  if(currentPlayer)currentPlayer.score=score;
+
  updateLeaderboard();
  questionIndex++;
+
  setTimeout(showQuestion,1000);
 }
 
 function endGame(){
  clearInterval(timer);
+
  document.getElementById("game").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
+
  document.getElementById("finalScore").textContent=score+" POINTS";
  document.getElementById("finalRank").textContent=
  "Your Global Rank: "+document.getElementById("myRank").textContent;
+
  updateLeaderboard();
 }
 
 function showLeaderboard(){
  document.getElementById("result").classList.add("hidden");
- document.getElementById("login").classList.add("hidden");
  document.getElementById("game").classList.add("hidden");
  document.getElementById("leaderboard").scrollIntoView({behavior:"smooth"});
 }
 
-// Simulated leaderboard changes periodically.
-// These are illustrative entries, not real accounts.
+function logout(){
+ clearInterval(timer);
+ currentPlayer=null;
+ score=0;
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("gamerName").value="";
+ document.getElementById("gamerId").value="";
+ document.getElementById("message").textContent="";
+ document.getElementById("playerName").textContent="Player";
+ document.getElementById("myRank").textContent="--";
+ updateLeaderboard();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// Update simulated ranking periodically.
+// This is only a visual simulation, not real online activity.
 createBots();
+
 setInterval(()=>{
  bots.forEach(p=>{
  p.score=Math.max(0,p.score+Math.floor(Math.random()*5)-2);
  });
  updateLeaderboard();
 },12000);
+
 </script>
 </body>
 </html>
